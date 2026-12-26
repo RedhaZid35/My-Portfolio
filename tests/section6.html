@@ -1,0 +1,82 @@
+
+    <section id="archive" class="py-20 sm:py-24 bg-surface/30 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">// Repository Hub</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Project Archive &amp; Hosted Links</h2>
+            <p class="text-gray-400 mt-2 max-w-2xl text-sm sm:text-base">
+              Keep links to your GitHub repos, Google Drive folders, YouTube walkthroughs, and PDFs in one place—saved automatically in your browser with JSON backup/restore.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-archive-btn" type="button" class="px-4 py-2.5 rounded-xl bg-surface border border-white/15 text-xs font-mono text-gray-200 hover:border-cyanAccent/60 hover:text-cyanAccent transition-colors inline-flex items-center gap-2">
+              <i class="fa-solid fa-file-export"></i> Export JSON
+            </button>
+            <label for="import-archive-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-surface border border-white/15 text-xs font-mono text-gray-200 hover:border-amberAccent/60 hover:text-amberAccent transition-colors inline-flex items-center gap-2">
+              <i class="fa-solid fa-file-import"></i> Import JSON
+            </label>
+            <input id="import-archive-input" type="file" accept="application/json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Subtle NDA/Sanitization Note -->
+        <div class="mb-8 rounded-2xl bg-amberAccent/10 border border-amberAccent/25 p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-100/90 reveal">
+          <i class="fa-solid fa-shield-halved text-amberAccent mt-0.5 shrink-0"></i>
+          <p>
+            <strong class="text-amberAccent font-mono">Sanitization Reminder:</strong> Before publishing any internship or plant project, remove proprietary tags, P&amp;IDs, and NDA-protected logic. Label incomplete builds clearly as <em>WIP</em> or <em>Sanitized Demo</em>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Add Entry Form -->
+          <form id="archive-form" class="bg-surface border border-white/10 rounded-2xl p-6 space-y-4 h-fit reveal">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-folder-plus text-cyanAccent"></i> Add Archive Entry
+            </h3>
+            <div>
+              <label for="arch-title" class="block text-xs font-mono text-gray-400 mb-1.5">TITLE</label>
+              <input id="arch-title" type="text" required placeholder="e.g., S7-1500 Nitrogen Demo"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="arch-category" class="block text-xs font-mono text-gray-400 mb-1.5">CATEGORY</label>
+                <select id="arch-category" class="w-full px-3 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent">
+                  <option value="GitHub">GitHub</option>
+                  <option value="Google Drive">Google Drive</option>
+                  <option value="YouTube Demo">YouTube Demo</option>
+                  <option value="PDF / Doc">PDF / Doc</option>
+                </select>
+              </div>
+              <div>
+                <label for="arch-status" class="block text-xs font-mono text-gray-400 mb-1.5">STATUS</label>
+                <select id="arch-status" class="w-full px-3 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent">
+                  <option value="Completed">Completed</option>
+                  <option value="WIP">WIP</option>
+                  <option value="Sanitized Demo">Sanitized Demo</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="arch-url" class="block text-xs font-mono text-gray-400 mb-1.5">LINK URL</label>
+              <input id="arch-url" type="url" required placeholder="https://github.com/..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div>
+              <label for="arch-desc" class="block text-xs font-mono text-gray-400 mb-1.5">DESCRIPTION</label>
+              <textarea id="arch-desc" rows="3" placeholder="Brief notes on what is completed or included..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-cyanAccent text-base font-semibold text-sm hover:bg-cyan-300 transition-colors">
+              Save Project Link
+            </button>
+          </form>
+
+          <!-- Entries Grid -->
+          <div id="archive-list" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start reveal">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
