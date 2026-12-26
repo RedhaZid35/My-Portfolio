@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Zidhane — Electrical Controls &amp; Automation Technician</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#090d16',
+            surface: '#0f1623',
+            surfaceLight: '#161f31',
+            cyanAccent: '#22d3ee',
+            amberAccent: '#f59e0b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle industrial grid background */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="bg-base text-gray-200 font-sans antialiased selection:bg-cyanAccent/30 selection:text-cyan-100">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surfaceLight border border-cyanAccent/40 text-sm text-white shadow-2xl">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-cyanAccent"></i>
+    <span id="toast-text" class="font-mono text-xs">Copied to clipboard</span>
+  </div>
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-base/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#about" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-lg bg-cyanAccent/10 border border-cyanAccent/40 flex items-center justify-center font-mono text-xs font-bold text-cyanAccent group-hover:bg-cyanAccent group-hover:text-base transition-colors">
+            AZ
+          </span>
+          <span class="font-semibold text-white tracking-tight text-sm sm:text-base">
+             <span class="text-cyanAccent">Ahmed Zidhane</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-gray-400">
+          <a href="#about" class="hover:text-cyanAccent transition-colors">About</a>
+          <a href="#skills" class="hover:text-cyanAccent transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-cyanAccent transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-cyanAccent transition-colors">Projects</a>
+          <a href="#archive" class="hover:text-cyanAccent transition-colors">Project Archive</a>
+          <a href="#gallery" class="hover:text-cyanAccent transition-colors">Photo Gallery</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg bg-cyanAccent/10 border border-cyanAccent/40 text-cyanAccent hover:bg-cyanAccent hover:text-base transition-all font-mono text-xs">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-gray-300 hover:text-cyanAccent hover:bg-white/5 transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">About</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">Skills</a>
+      <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">Experience</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">Projects</a>
+      <a href="#archive" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">Project Archive</a>
+      <a href="#gallery" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/5 hover:text-cyanAccent transition-colors">Photo Gallery</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent font-mono text-sm text-center mt-2">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero / About Section -->
+    <section id="about" class="relative bg-grid overflow-hidden border-b border-white/5">
+      <!-- Ambient glows -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyanAccent/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-32 -right-24 w-96 h-96 rounded-full bg-amberAccent/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-white/10 font-mono text-xs text-cyanAccent mb-6">
+            <span class="w-2 h-2 rounded-full bg-cyanAccent animate-pulse"></span>
+            M.Sc. Instrumentation Engineering • Controls &amp; Automation
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+            Ahmed <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent to-sky-400">Zidhane</span>
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-medium text-amberAccent mt-3">
+            Electrical Controls &amp; Automation Technician
+          </p>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed mt-6 max-w-3xl">
+            Bridging industrial hardware and control logic—specializing in
+            <strong class="text-white font-semibold">Siemens</strong> (TIA Portal, STEP 7, S7-1200/1500/300/400),
+            <strong class="text-white font-semibold">Allen-Bradley / Rockwell</strong> (Studio 5000, FactoryTalk View),
+            HMIs, VFDs, P&amp;ID &amp; electrical schematics, and lightweight Python/web tools that streamline technical workflows.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mt-9">
+            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-cyanAccent text-base font-semibold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyanAccent/20 inline-flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project"></i> View Projects
+            </a>
+            <button type="button" data-copy-email class="px-6 py-3.5 rounded-xl bg-surface border border-white/15 text-white font-medium text-sm hover:border-cyanAccent/60 hover:text-cyanAccent transition-all inline-flex items-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Email
+            </button>
+            <span class="font-mono text-xs text-gray-400 hidden sm:inline">ahmedridhazidhane@gmail.com</span>
+          </div>
+
+          <!-- Quick Tech Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-12">
+            <div class="bg-surface/80 border border-white/10 rounded-xl p-4">
+              <div class="font-mono text-xs text-gray-400">PLATFORMS</div>
+              <div class="text-sm font-semibold text-white mt-1">Siemens &amp; Rockwell</div>
+            </div>
+            <div class="bg-surface/80 border border-white/10 rounded-xl p-4">
+              <div class="font-mono text-xs text-gray-400">VISUALIZATION</div>
+              <div class="text-sm font-semibold text-white mt-1">WinCC &amp; FactoryTalk</div>
+            </div>
+            <div class="bg-surface/80 border border-white/10 rounded-xl p-4">
+              <div class="font-mono text-xs text-gray-400">FIELD &amp; POWER</div>
+              <div class="text-sm font-semibold text-white mt-1">VFDs, Motors &amp; P&amp;IDs</div>
+            </div>
+            <div class="bg-surface/80 border border-white/10 rounded-xl p-4">
+              <div class="font-mono text-xs text-gray-400">SOFTWARE</div>
+              <div class="text-sm font-semibold text-white mt-1">Python &amp; Web Tools</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Skills Grid (4 Cards) -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">// Capabilities</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Core Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-cyanAccent/40 transition-colors reveal">
+            <div class="w-11 h-11 rounded-xl bg-cyanAccent/10 border border-cyanAccent/30 flex items-center justify-center text-cyanAccent mb-5">
+              <i class="fa-solid fa-microchip text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">PLC &amp; HMI Platforms</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Siemens S7-1200 / S7-1500 / 300 / 400</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> TIA Portal, STEP 7 &amp; WinCC HMI</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Allen-Bradley Studio 5000 &amp; Logix</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> FactoryTalk View HMI &amp; DCS Basics</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> LAD, FBD, SCL &amp; STL Logic</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-amberAccent/40 transition-colors reveal">
+            <div class="w-11 h-11 rounded-xl bg-amberAccent/10 border border-amberAccent/30 flex items-center justify-center text-amberAccent mb-5">
+              <i class="fa-solid fa-bolt text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Electrical &amp; Field Instrumentation</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> 3-Phase Motors (6/9/12-Lead Star/Delta)</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> AC/DC Drives (VFDs) &amp; Starters</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Sensors, Transmitters &amp; Calibration</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Control Panels &amp; Power Distribution</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Breakers, Relays &amp; Transformers</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-cyanAccent/40 transition-colors reveal">
+            <div class="w-11 h-11 rounded-xl bg-cyanAccent/10 border border-cyanAccent/30 flex items-center justify-center text-cyanAccent mb-5">
+              <i class="fa-solid fa-compass-drafting text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Schematics &amp; Diagnostics</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Electrical Schematics &amp; Redlining</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> P&amp;ID / PFD Interpretation</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Root-Cause Fault Isolation</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Loop Checks &amp; Signal Verification</li>
+              <li class="flex items-start gap-2"><span class="text-cyanAccent">▸</span> Preventive Maintenance &amp; Safety</li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-amberAccent/40 transition-colors reveal">
+            <div class="w-11 h-11 rounded-xl bg-amberAccent/10 border border-amberAccent/30 flex items-center justify-center text-amberAccent mb-5">
+              <i class="fa-solid fa-code text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Programming &amp; Web Tools</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Python Automation &amp; Data Scripting</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> HTML5, CSS3 &amp; Modern JavaScript</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> React &amp; Tailwind CSS Interfaces</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Tag / I/O Table Processing (CSV/JSON)</li>
+              <li class="flex items-start gap-2"><span class="text-amberAccent">▸</span> Technical Documentation &amp; Git</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Work Experience Timeline -->
+    <section id="experience" class="py-20 sm:py-24 bg-surface/30 border-b border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">// Career Path</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Work Experience</h2>
+        </div>
+
+        <div class="relative border-l border-white/10 ml-3 sm:ml-4 space-y-8">
+          <!-- Role 1 -->
+          <div class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyanAccent ring-4 ring-cyanAccent/20"></span>
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-cyanAccent/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Electrical Controls Technician</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/30 w-fit">2026 – Present</span>
+              </div>
+              <div class="text-sm font-medium text-amberAccent mb-3">Confidential Manufacturing Facility</div>
+              <ul class="text-sm text-gray-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Root-cause electrical and controls troubleshooting on automated equipment</li>
+                <li>PLC/HMI diagnostics, sensor/actuator verification, and VFD/motor support</li>
+                <li>Schematic interpretation, redlining, and structured fault isolation</li>
+                <li>Controls and logic support across Siemens and Allen-Bradley/Rockwell platforms</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-gray-500 border-2 border-base"></span>
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Electrician III</h3>
+                <span class="font-mono text-xs text-gray-400">Jul 2025 – Oct 2025</span>
+              </div>
+              <div class="text-sm font-medium text-gray-300 mb-3">J.R. Simplot <span class="text-gray-500">• Grand Forks, ND</span></div>
+              <ul class="text-sm text-gray-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Troubleshot industrial electrical systems, motors, breakers, transformers, and control circuits</li>
+                <li>Executed preventive maintenance programs to improve equipment reliability and reduce downtime</li>
+                <li>Performed testing, inspection, and repair of electrical components while maintaining safety compliance</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-gray-500 border-2 border-base"></span>
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Electrician</h3>
+                <span class="font-mono text-xs text-gray-400">Aug 2024 – May 2025</span>
+              </div>
+              <div class="text-sm font-medium text-gray-300 mb-3">Self-Employed <span class="text-gray-500">• Algeria</span></div>
+              <ul class="text-sm text-gray-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Installed electrical panels, wiring systems, and power distribution equipment</li>
+                <li>Diagnosed electrical faults and completed repairs on residential and commercial installations</li>
+                <li>Managed projects from estimation through commissioning while ensuring code compliance</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 4 -->
+          <div class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-amberAccent border-2 border-base"></span>
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-amberAccent/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Automation Engineering Intern</h3>
+                <span class="font-mono text-xs text-gray-400">Feb 2024 – Jun 2024</span>
+              </div>
+              <div class="text-sm font-medium text-gray-300 mb-3">Sonatrach <span class="text-gray-500">• Skikda</span></div>
+              <ul class="text-sm text-gray-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Engineered an automated control solution for a nitrogen production unit on a Siemens S7-1500 PLC (modular blocks, I/O mapping, alarms, and interlock logic)</li>
+                <li>Supported P&amp;ID and schematic review, signal verification, loop checks, and commissioning support</li>
+                <li>Produced control narratives, tag/I/O documentation, and commissioning notes for operations handoff</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 5 -->
+          <div class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-gray-500 border-2 border-base"></span>
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Industrial Automation Intern</h3>
+                <span class="font-mono text-xs text-gray-400">Mar 2022 – Apr 2022</span>
+              </div>
+              <div class="text-sm font-medium text-gray-300 mb-3">Sonatrach <span class="text-gray-500">• Arzew</span></div>
+              <ul class="text-sm text-gray-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Supported sensor calibration, instrumentation maintenance, and DCS operations</li>
+                <li>Assisted with troubleshooting industrial electrical and automation systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Projects Section -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">// Selected Work</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects</h2>
+          </div>
+          <!-- Category Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button data-pfilter="all" class="pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-cyanAccent text-base font-semibold transition-all">All</button>
+            <button data-pfilter="plc" class="pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">PLC &amp; HMI</button>
+            <button data-pfilter="electrical" class="pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">Electrical</button>
+            <button data-pfilter="web" class="pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">Web/Python</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Project Archive & Hosted Links Section -->
+    <section id="archive" class="py-20 sm:py-24 bg-surface/30 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">// Repository Hub</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Project Archive &amp; Hosted Links</h2>
+            <p class="text-gray-400 mt-2 max-w-2xl text-sm sm:text-base">
+              Keep links to your GitHub repos, Google Drive folders, YouTube walkthroughs, and PDFs in one place—saved automatically in your browser with JSON backup/restore.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-archive-btn" type="button" class="px-4 py-2.5 rounded-xl bg-surface border border-white/15 text-xs font-mono text-gray-200 hover:border-cyanAccent/60 hover:text-cyanAccent transition-colors inline-flex items-center gap-2">
+              <i class="fa-solid fa-file-export"></i> Export JSON
+            </button>
+            <label for="import-archive-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-surface border border-white/15 text-xs font-mono text-gray-200 hover:border-amberAccent/60 hover:text-amberAccent transition-colors inline-flex items-center gap-2">
+              <i class="fa-solid fa-file-import"></i> Import JSON
+            </label>
+            <input id="import-archive-input" type="file" accept="application/json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Subtle NDA/Sanitization Note -->
+        <div class="mb-8 rounded-2xl bg-amberAccent/10 border border-amberAccent/25 p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-100/90 reveal">
+          <i class="fa-solid fa-shield-halved text-amberAccent mt-0.5 shrink-0"></i>
+          <p>
+            <strong class="text-amberAccent font-mono">Sanitization Reminder:</strong> Before publishing any internship or plant project, remove proprietary tags, P&amp;IDs, and NDA-protected logic. Label incomplete builds clearly as <em>WIP</em> or <em>Sanitized Demo</em>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Add Entry Form -->
+          <form id="archive-form" class="bg-surface border border-white/10 rounded-2xl p-6 space-y-4 h-fit reveal">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-folder-plus text-cyanAccent"></i> Add Archive Entry
+            </h3>
+            <div>
+              <label for="arch-title" class="block text-xs font-mono text-gray-400 mb-1.5">TITLE</label>
+              <input id="arch-title" type="text" required placeholder="e.g., S7-1500 Nitrogen Demo"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="arch-category" class="block text-xs font-mono text-gray-400 mb-1.5">CATEGORY</label>
+                <select id="arch-category" class="w-full px-3 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent">
+                  <option value="GitHub">GitHub</option>
+                  <option value="Google Drive">Google Drive</option>
+                  <option value="YouTube Demo">YouTube Demo</option>
+                  <option value="PDF / Doc">PDF / Doc</option>
+                </select>
+              </div>
+              <div>
+                <label for="arch-status" class="block text-xs font-mono text-gray-400 mb-1.5">STATUS</label>
+                <select id="arch-status" class="w-full px-3 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent">
+                  <option value="Completed">Completed</option>
+                  <option value="WIP">WIP</option>
+                  <option value="Sanitized Demo">Sanitized Demo</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="arch-url" class="block text-xs font-mono text-gray-400 mb-1.5">LINK URL</label>
+              <input id="arch-url" type="url" required placeholder="https://github.com/..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div>
+              <label for="arch-desc" class="block text-xs font-mono text-gray-400 mb-1.5">DESCRIPTION</label>
+              <textarea id="arch-desc" rows="3" placeholder="Brief notes on what is completed or included..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-cyanAccent text-base font-semibold text-sm hover:bg-cyan-300 transition-colors">
+              Save Project Link
+            </button>
+          </form>
+
+          <!-- Entries Grid -->
+          <div id="archive-list" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start reveal">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Photo Showcase & Field Gallery Section -->
+    <section id="gallery" class="py-20 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">// Visual Showcase</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Photo Showcase &amp; Field Gallery</h2>
+            <p class="text-gray-400 mt-2 max-w-2xl text-sm sm:text-base">
+              Click any caption to edit it inline, open photos in the full-screen lightbox, or add your own snapshots via URL or local upload.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="toggle-photo-drawer" type="button" class="px-4 py-2.5 rounded-xl bg-cyanAccent/10 border border-cyanAccent/40 text-cyanAccent hover:bg-cyanAccent hover:text-base transition-colors text-xs font-mono inline-flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Add Photo
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="gallery-filters" class="flex flex-wrap gap-2 mb-6 reveal">
+          <button data-gfilter="all" class="gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-cyanAccent text-base font-semibold transition-all">All</button>
+          <button data-gfilter="Control Panels" class="gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">Control Panels</button>
+          <button data-gfilter="PLC/HMI" class="gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">PLC/HMI</button>
+          <button data-gfilter="Field Work" class="gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">Field Work</button>
+          <button data-gfilter="Builds" class="gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all">Builds</button>
+        </div>
+
+        <!-- Add Photo Drawer / Form -->
+        <form id="gallery-form" class="hidden bg-surface border border-white/10 rounded-2xl p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div class="lg:col-span-2">
+            <label for="gal-url" class="block text-xs font-mono text-gray-400 mb-1.5">IMAGE URL OR UPLOAD FILE</label>
+            <div class="flex gap-2">
+              <input id="gal-url" type="url" placeholder="https://... (optional if uploading)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+              <label for="gal-file" title="Upload local image" class="cursor-pointer shrink-0 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-gray-200 hover:border-cyanAccent hover:text-cyanAccent text-sm flex items-center justify-center">
+                <i class="fa-solid fa-upload"></i>
+              </label>
+              <input id="gal-file" type="file" accept="image/*" class="hidden" />
+            </div>
+            <p id="gal-file-name" class="text-[11px] font-mono text-cyanAccent mt-1 hidden"></p>
+          </div>
+          <div>
+            <label for="gal-cat" class="block text-xs font-mono text-gray-400 mb-1.5">CATEGORY</label>
+            <select id="gal-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent">
+              <option value="Control Panels">Control Panels</option>
+              <option value="PLC/HMI">PLC/HMI</option>
+              <option value="Field Work">Field Work</option>
+              <option value="Builds">Builds</option>
+            </select>
+          </div>
+          <div>
+            <label for="gal-caption" class="block text-xs font-mono text-gray-400 mb-1.5">CAPTION</label>
+            <input id="gal-caption" type="text" required placeholder="e.g., Star/Delta test bench"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-cyanAccent text-base font-semibold text-sm hover:bg-cyan-300 transition-colors">
+            Save Photo
+          </button>
+        </form>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Education & Languages Strip -->
+    <section id="education" class="py-16 bg-surface/40 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+          <!-- Education Cards -->
+          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-surface border border-white/10 rounded-2xl p-5">
+              <span class="font-mono text-xs text-cyanAccent">2022 – 2024</span>
+              <h3 class="text-base font-bold text-white mt-1.5">M.Sc. Instrumentation Engineering</h3>
+              <p class="text-xs text-gray-400 mt-1">University of Boumerdes</p>
+            </div>
+            <div class="bg-surface border border-white/10 rounded-2xl p-5">
+              <span class="font-mono text-xs text-cyanAccent">2019 – 2022</span>
+              <h3 class="text-base font-bold text-white mt-1.5">B.Sc. Automatic Control</h3>
+              <p class="text-xs text-gray-400 mt-1">University of Boumerdes</p>
+            </div>
+            <div class="bg-surface border border-white/10 rounded-2xl p-5">
+              <span class="font-mono text-xs text-amberAccent">2022</span>
+              <h3 class="text-base font-bold text-white mt-1.5">Electromechanics &amp; Industrial Electricity</h3>
+              <p class="text-xs text-gray-400 mt-1">Soneltech</p>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="bg-surface border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+            <div class="font-mono text-xs uppercase tracking-widest text-gray-400 mb-3">// Languages</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-base border border-white/10 text-xs text-white font-medium">English <span class="text-cyanAccent font-mono">• Expert</span></span>
+              <span class="px-3 py-1.5 rounded-lg bg-base border border-white/10 text-xs text-white font-medium">Arabic <span class="text-cyanAccent font-mono">• Fluent</span></span>
+              <span class="px-3 py-1.5 rounded-lg bg-base border border-white/10 text-xs text-white font-medium">French <span class="text-amberAccent font-mono">• Intermediate</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div class="reveal">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">// Get in Touch</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Let’s Solve Your Next Automation Challenge</h2>
+            <p class="text-gray-400 mt-4 leading-relaxed text-sm sm:text-base">
+              Need clean PLC/HMI logic, schematic review, troubleshooting support, or a lightweight Python/web tool? Send a message with your scope and timeline.
+            </p>
+            <div class="mt-8 space-y-4">
+              <div class="bg-surface border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="truncate">
+                  <div class="font-mono text-[11px] text-gray-400">DIRECT EMAIL</div>
+                  <div class="text-sm font-medium text-white truncate">ahmedridhazidhane@gmail.com</div>
+                </div>
+                <button type="button" data-copy-email class="shrink-0 px-3.5 py-2 rounded-lg bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent hover:bg-cyanAccent hover:text-base transition-colors text-xs font-mono">
+                  Copy
+                </button>
+              </div>
+              <div class="text-xs text-gray-500 font-mono">
+                Tip: Hook this form directly to Formspree or EmailJS by setting its action URL.
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contact-form" class="bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4 reveal" novalidate>
+            <div>
+              <label for="c-name" class="block text-xs font-mono text-gray-400 mb-1.5">NAME</label>
+              <input id="c-name" type="text" required placeholder="Your name"
+                class="w-full px-4 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div>
+              <label for="c-email" class="block text-xs font-mono text-gray-400 mb-1.5">EMAIL</label>
+              <input id="c-email" type="email" required placeholder="you@company.com"
+                class="w-full px-4 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div>
+              <label for="c-subject" class="block text-xs font-mono text-gray-400 mb-1.5">SUBJECT</label>
+              <input id="c-subject" type="text" required placeholder="PLC/HMI Project, Schematic Review, etc."
+                class="w-full px-4 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent" />
+            </div>
+            <div>
+              <label for="c-message" class="block text-xs font-mono text-gray-400 mb-1.5">MESSAGE</label>
+              <textarea id="c-message" rows="4" required placeholder="Share your platform, specs, and target timeline..."
+                class="w-full px-4 py-2.5 rounded-xl bg-base border border-white/10 text-white text-sm focus:outline-none focus:border-cyanAccent resize-none"></textarea>
+            </div>
+            <p id="contact-error" class="hidden text-xs font-mono text-red-400"></p>
+            <button type="submit" class="w-full py-3 rounded-xl bg-cyanAccent text-base font-semibold text-sm hover:bg-cyan-300 transition-colors">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface/40 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
+      <div>&copy; <span id="year"></span> Ahmed Ridha Zidhane. All rights reserved.</div>
+      <div>Electrical Controls &amp; Automation • Built as a single-file portfolio</div>
+    </div>
+  </footer>
+
+  <!-- Featured Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-white/15 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <button id="project-modal-close" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <span id="pm-category" class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/30"></span>
+      <h3 id="pm-title" class="text-2xl font-bold text-white mt-3"></h3>
+      <p id="pm-desc" class="text-sm text-gray-300 leading-relaxed mt-3"></p>
+      <div class="mt-5">
+        <div class="font-mono text-xs text-amberAccent uppercase tracking-wider mb-2">Architecture &amp; Scope Notes</div>
+        <ul id="pm-notes" class="text-sm text-gray-400 space-y-1.5 list-disc list-inside"></ul>
+      </div>
+      <div id="pm-tags" class="flex flex-wrap gap-2 mt-6"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+    <button id="lightbox-close" aria-label="Close lightbox" class="absolute top-5 right-5 p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+    <button id="lightbox-prev" aria-label="Previous photo" class="absolute left-3 sm:left-6 p-3 rounded-xl bg-white/10 text-white hover:bg-white/20">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="w-full max-h-[75vh] bg-surface border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <div class="mt-3 text-center">
+        <span id="lightbox-cat" class="font-mono text-[11px] text-cyanAccent uppercase tracking-wider"></span>
+        <p id="lightbox-caption" class="text-sm text-white mt-1"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" aria-label="Next photo" class="absolute right-3 sm:right-6 p-3 rounded-xl bg-white/10 text-white hover:bg-white/20">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+      let toastTimer;
+
+      function showToast(message, isError = false) {
+        toastText.textContent = message;
+        toastIcon.className = isError
+          ? 'fa-solid fa-circle-exclamation text-red-400'
+          : 'fa-solid fa-circle-check text-cyanAccent';
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 2600);
+      }
+
+      // Copy Email (iframe-safe fallback)
+      function copyEmail() {
+        const email = 'ahmedridhazidhane@gmail.com';
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Email copied: ' + email);
+        } catch {
+          showToast('Could not copy automatically: ' + email, true);
+        }
+      }
+
+      document.querySelectorAll('[data-copy-email]').forEach(btn => {
+        btn.addEventListener('click', copyEmail);
+      });
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Scroll-reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Safe HTML escaping
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 5. Featured Projects Data & Modal
+      const featuredProjects = [
+        {
+          id: 'p1',
+          category: 'plc',
+          label: 'PLC & HMI',
+          status: 'WIP / Sanitized Demo',
+          title: 'Nitrogen Unit S7-1500 Control Architecture',
+          summary: 'Modular PLC architecture template for a nitrogen production skid using Siemens S7-1500, structured FBs/FCs, alarm philosophy, and interlock logic.',
+          notes: [
+            'Sanitized demo structure with anonymized tags and simulated I/O mapping tables.',
+            'Separates hardware I/O buffering, sequence state machine, and alarm/trip handling.',
+            'Includes draft control narrative and loop-check documentation template.'
+          ],
+          tags: ['Siemens S7-1500', 'TIA Portal', 'FBD/LAD', 'Interlocks', 'WinCC']
+        },
+        {
+          id: 'p2',
+          category: 'web',
+          label: 'Web/Python',
+          status: 'Concept Tool',
+          title: 'Automated Line Fault-Finder Web Tool',
+          summary: 'Lightweight browser-based troubleshooting checklist to guide technicians through sensor, relay, VFD, and interlock fault isolation.',
+          notes: [
+            'Zero-backend HTML/JS interface designed for tablet use on the plant floor.',
+            'Structured decision tree covering power, safety chain, PLC I/O, and drive faults.',
+            'Exportable fault summary notes for handoff to the next shift.'
+          ],
+          tags: ['HTML/CSS/JS', 'Diagnostics', 'Industrial UX', 'Mobile-First']
+        },
+        {
+          id: 'p3',
+          category: 'electrical',
+          label: 'Electrical',
+          status: 'Reference Build',
+          title: '3-Phase Motor Star/Delta Control Panel Reference',
+          summary: 'Clean wiring and terminal reference covering 6, 9, and 12-lead 3-phase motors, overload coordination, and Star/Delta transition timing.',
+          notes: [
+            'Includes contactor interlocking checklist to prevent phase-to-phase faults.',
+            'Covers thermal overload sizing notes and coil voltage verification steps.',
+            'Designed for fast field reference during motor swaps and bench testing.'
+          ],
+          tags: ['3-Phase Motors', 'Star/Delta', 'Schematics', 'VFDs']
+        },
+        {
+          id: 'p4',
+          category: 'web',
+          label: 'Web/Python',
+          status: 'Automation Script',
+          title: 'Python Tag / I/O Mapping Exporter',
+          summary: 'Utility script for converting raw CSV I/O lists into clean, standardized PLC tag tables and structured documentation.',
+          notes: [
+            'Validates duplicate tag names, missing addresses, and inconsistent naming conventions.',
+            'Outputs clean CSV/JSON summaries ready for peer review or HMI import.',
+            'Reduces manual copy/paste errors during commissioning prep.'
+          ],
+          tags: ['Python', 'CSV/JSON', 'PLC Tags', 'Documentation']
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projects-grid');
+      const projectModal = document.getElementById('project-modal');
+      let activeProjFilter = 'all';
+
+      function renderProjects() {
+        const items = activeProjFilter === 'all'
+          ? featuredProjects
+          : featuredProjects.filter(p => p.category === activeProjFilter);
+
+        projectsGrid.innerHTML = items.map(p => `
+          <article data-open-proj="${p.id}" class="cursor-pointer bg-surface border border-white/10 rounded-2xl p-6 hover:border-cyanAccent/50 hover:-translate-y-0.5 transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/30">${esc(p.label)}</span>
+                <span class="font-mono text-[11px] text-amberAccent">${esc(p.status)}</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-cyanAccent transition-colors">${esc(p.title)}</h3>
+              <p class="text-sm text-gray-400 leading-relaxed mt-2.5">${esc(p.summary)}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tags.slice(0, 3).map(t => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-base text-gray-300 border border-white/10">${esc(t)}</span>`).join('')}
+              </div>
+              <span class="text-xs font-mono text-cyanAccent inline-flex items-center gap-1">Details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </article>
+        `).join('');
+
+        projectsGrid.querySelectorAll('[data-open-proj]').forEach(card => {
+          card.addEventListener('click', () => {
+            const proj = featuredProjects.find(x => x.id === card.dataset.openProj);
+            if (!proj) return;
+            document.getElementById('pm-category').textContent = proj.label + ' • ' + proj.status;
+            document.getElementById('pm-title').textContent = proj.title;
+            document.getElementById('pm-desc').textContent = proj.summary;
+            document.getElementById('pm-notes').innerHTML = proj.notes.map(n => `<li>${esc(n)}</li>`).join('');
+            document.getElementById('pm-tags').innerHTML = proj.tags.map(t => `<span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-base border border-white/10 text-gray-300">${esc(t)}</span>`).join('');
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+          });
+        });
+      }
+
+      document.querySelectorAll('.pfilter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProjFilter = btn.dataset.pfilter;
+          document.querySelectorAll('.pfilter-btn').forEach(b => {
+            b.className = 'pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all';
+          });
+          btn.className = 'pfilter-btn px-4 py-2 rounded-lg text-xs font-mono bg-cyanAccent text-base font-semibold transition-all';
+          renderProjects();
+        });
+      });
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+      document.getElementById('project-modal-close').addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', e => { if (e.target === projectModal) closeProjectModal(); });
+      renderProjects();
+
+      // 6. Project Archive & Hosted Links (localStorage + JSON Export/Import)
+      const ARCHIVE_KEY = 'az_archive_v2';
+      const defaultArchive = [
+        {
+          id: 'a1',
+          title: 'S7-1500 Nitrogen Unit Reference',
+          category: 'GitHub',
+          status: 'Sanitized Demo',
+          url: 'https://github.com/',
+          desc: 'Sanitized modular FB/FC hierarchy, I/O mapping notes, and alarm structure exported from TIA Portal.'
+        },
+        {
+          id: 'a2',
+          title: '3-Phase Motor Star/Delta Guide',
+          category: 'PDF / Doc',
+          status: 'Completed',
+          url: 'https://drive.google.com/',
+          desc: 'Terminal wiring reference for 6, 9, and 12-lead industrial motors with interlock verification checklist.'
+        },
+        {
+          id: 'a3',
+          title: 'PLCSIM Logic Walkthrough',
+          category: 'YouTube Demo',
+          status: 'WIP',
+          url: 'https://youtube.com/',
+          desc: 'Short screen recording demonstrating sequence steps, fault handling, and reset logic.'
+        }
+      ];
+
+      function loadArchive() {
+        try {
+          const raw = localStorage.getItem(ARCHIVE_KEY);
+          return raw ? JSON.parse(raw) : defaultArchive;
+        } catch {
+          return defaultArchive;
+        }
+      }
+      function saveArchive(list) {
+        try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); } catch {}
+      }
+
+      let archiveItems = loadArchive();
+      const archiveList = document.getElementById('archive-list');
+
+      function statusBadgeClass(status) {
+        if (status === 'Completed') return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
+        if (status === 'WIP') return 'bg-amberAccent/10 text-amberAccent border-amberAccent/30';
+        return 'bg-cyanAccent/10 text-cyanAccent border-cyanAccent/30';
+      }
+
+      function renderArchive() {
+        if (!archiveItems.length) {
+          archiveList.innerHTML = '<div class="sm:col-span-2 bg-surface border border-white/10 rounded-2xl p-6 text-sm font-mono text-gray-400">No archive links yet. Add one using the form.</div>';
+          return;
+        }
+        archiveList.innerHTML = archiveItems.map(item => `
+          <div class="bg-surface border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-cyanAccent/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-base border border-white/10 text-gray-300">${esc(item.category)}</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-full border ${statusBadgeClass(item.status)}">${esc(item.status)}</span>
+                </div>
+                <button type="button" data-del-arch="${esc(item.id)}" aria-label="Delete entry" class="text-gray-500 hover:text-red-400 p-1 text-xs">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <h4 class="text-base font-bold text-white mb-1.5">${esc(item.title)}</h4>
+              <p class="text-xs text-gray-400 leading-relaxed mb-4">${esc(item.desc || 'No description added.')}</p>
+            </div>
+            <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyanAccent hover:underline inline-flex items-center gap-1.5 truncate">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(item.url)}
+            </a>
+          </div>
+        `).join('');
+
+        archiveList.querySelectorAll('[data-del-arch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            archiveItems = archiveItems.filter(x => x.id !== btn.dataset.delArch);
+            saveArchive(archiveItems);
+            renderArchive();
+            showToast('Archive entry deleted');
+          });
+        });
+      }
+
+      document.getElementById('archive-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('arch-title').value.trim();
+        const category = document.getElementById('arch-category').value;
+        const status = document.getElementById('arch-status').value;
+        const url = document.getElementById('arch-url').value.trim();
+        const desc = document.getElementById('arch-desc').value.trim();
+        if (!title || !url) return;
+
+        archiveItems.unshift({ id: 'a-' + Date.now(), title, category, status, url, desc });
+        saveArchive(archiveItems);
+        renderArchive();
+        e.target.reset();
+        showToast('Added to Project Archive');
+      });
+
+      document.getElementById('export-archive-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(archiveItems, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ahmed-project-archive.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Exported JSON backup');
+      });
+
+      document.getElementById('import-archive-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (Array.isArray(parsed)) {
+              archiveItems = parsed;
+              saveArchive(archiveItems);
+              renderArchive();
+              showToast('Imported JSON archive');
+            } else {
+              showToast('JSON must be an array of entries', true);
+            }
+          } catch {
+            showToast('Invalid JSON file', true);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderArchive();
+
+      // 7. Photo Showcase & Field Gallery (SVG data-URI defaults + Lightbox)
+      function makeSvgCard(label, sublabel, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="500" fill="#0f1623"/>
+          <rect width="800" height="500" fill="url(#g)"/>
+          <rect x="28" y="28" width="744" height="444" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="400" cy="215" r="34" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="2"/>
+          <text x="400" y="222" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="20" font-weight="bold">IMG</text>
+          <text x="400" y="290" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="26" font-weight="bold">${label}</text>
+          <text x="400" y="325" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="14">${sublabel}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const GALLERY_KEY = 'az_gallery_v2';
+      const defaultGallery = [
+        {
+          id: 'g1',
+          category: 'Control Panels',
+          caption: 'DIN Rail Control Panel & Terminal Layout',
+          src: makeSvgCard('CONTROL PANEL', '24VDC / 480VAC LAYOUT', '#22d3ee')
+        },
+        {
+          id: 'g2',
+          category: 'PLC/HMI',
+          caption: 'WinCC / FactoryTalk Alarm Overview Concept',
+          src: makeSvgCard('PLC / HMI SCREEN', 'INTERLOCKS & ALARMS', '#f59e0b')
+        },
+        {
+          id: 'g3',
+          category: 'Field Work',
+          caption: 'Loop Check & Transmitter Calibration Bench',
+          src: makeSvgCard('FIELD WORK', '4–20mA CALIBRATION', '#22d3ee')
+        },
+        {
+          id: 'g4',
+          category: 'Builds',
+          caption: '3-Phase Star/Delta Test Rig Build',
+          src: makeSvgCard('TEST BUILD', 'MOTOR & VFD RIG', '#f59e0b')
+        }
+      ];
+
+      function loadGallery() {
+        try {
+          const raw = localStorage.getItem(GALLERY_KEY);
+          return raw ? JSON.parse(raw) : defaultGallery;
+        } catch {
+          return defaultGallery;
+        }
+      }
+      function saveGallery(list) {
+        try { localStorage.setItem(GALLERY_KEY, JSON.stringify(list)); } catch {}
+      }
+
+      let galleryItems = loadGallery();
+      let activeGalFilter = 'all';
+      let uploadedDataUrl = '';
+      let currentLightboxIdx = 0;
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      const galleryForm = document.getElementById('gallery-form');
+      const galFileName = document.getElementById('gal-file-name');
+      const lightboxModal = document.getElementById('lightbox-modal');
+
+      function getFilteredGallery() {
+        return activeGalFilter === 'all'
+          ? galleryItems
+          : galleryItems.filter(g => g.category === activeGalFilter);
+      }
+
+      function openLightbox(index) {
+        const list = getFilteredGallery();
+        if (!list.length) return;
+        currentLightboxIdx = (index + list.length) % list.length;
+        const item = list[currentLightboxIdx];
+        document.getElementById('lightbox-img').src = item.src;
+        document.getElementById('lightbox-img').alt = item.caption;
+        document.getElementById('lightbox-caption').textContent = item.caption;
+        document.getElementById('lightbox-cat').textContent = item.category;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+
+      function renderGallery() {
+        const list = getFilteredGallery();
+        if (!list.length) {
+          galleryGrid.innerHTML = '<div class="sm:col-span-2 lg:col-span-4 bg-surface border border-white/10 rounded-2xl p-6 text-sm font-mono text-gray-400">No photos in this category yet.</div>';
+          return;
+        }
+        galleryGrid.innerHTML = list.map((item, idx) => `
+          <figure class="bg-surface border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-cyanAccent/40 transition-colors">
+            <button type="button" data-zoom-idx="${idx}" class="relative aspect-[16/10] bg-base overflow-hidden group text-left">
+              <img src="${item.src}" alt="${esc(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-cyanAccent border border-cyanAccent/30">${esc(item.category)}</span>
+            </button>
+            <figcaption class="p-3.5 flex items-center justify-between gap-2">
+              <span contenteditable="true" data-edit-cap="${esc(item.id)}" title="Click to edit caption" class="text-xs text-gray-200 focus:outline-none focus:text-cyanAccent flex-1 leading-snug">${esc(item.caption)}</span>
+              <button type="button" data-del-gal="${esc(item.id)}" aria-label="Delete photo" class="text-gray-500 hover:text-red-400 p-1 text-xs shrink-0">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </figcaption>
+          </figure>
+        `).join('');
+
+        galleryGrid.querySelectorAll('[data-zoom-idx]').forEach(btn => {
+          btn.addEventListener('click', () => openLightbox(Number(btn.dataset.zoomIdx)));
+        });
+        galleryGrid.querySelectorAll('[data-edit-cap]').forEach(el => {
+          el.addEventListener('blur', () => {
+            const found = galleryItems.find(g => g.id === el.dataset.editCap);
+            if (found) {
+              found.caption = el.textContent.trim() || found.caption;
+              saveGallery(galleryItems);
+            }
+          });
+        });
+        galleryGrid.querySelectorAll('[data-del-gal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            galleryItems = galleryItems.filter(g => g.id !== btn.dataset.delGal);
+            saveGallery(galleryItems);
+            renderGallery();
+            showToast('Photo removed');
+          });
+        });
+      }
+
+      document.getElementById('toggle-photo-drawer').addEventListener('click', () => {
+        galleryForm.classList.toggle('hidden');
+      });
+
+      document.getElementById('gal-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedDataUrl = String(reader.result || '');
+          document.getElementById('gal-url').value = '';
+          galFileName.textContent = 'Ready: ' + file.name;
+          galFileName.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      galleryForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const url = document.getElementById('gal-url').value.trim();
+        const src = uploadedDataUrl || url;
+        const category = document.getElementById('gal-cat').value;
+        const caption = document.getElementById('gal-caption').value.trim();
+        if (!src || !caption) {
+          showToast('Provide an image URL or upload a file', true);
+          return;
+        }
+        galleryItems.unshift({ id: 'g-' + Date.now(), category, caption, src });
+        saveGallery(galleryItems);
+        renderGallery();
+        e.target.reset();
+        uploadedDataUrl = '';
+        galFileName.classList.add('hidden');
+        galleryForm.classList.add('hidden');
+        showToast('Photo added to gallery');
+      });
+
+      document.querySelectorAll('.gfilter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGalFilter = btn.dataset.gfilter;
+          document.querySelectorAll('.gfilter-btn').forEach(b => {
+            b.className = 'gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-surface border border-white/10 text-gray-300 hover:border-cyanAccent/50 transition-all';
+          });
+          btn.className = 'gfilter-btn px-3.5 py-2 rounded-full text-xs font-mono bg-cyanAccent text-base font-semibold transition-all';
+          renderGallery();
+        });
+      });
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentLightboxIdx - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentLightboxIdx + 1));
+      lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
+
+      // Keyboard navigation for modals
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeLightbox();
+        }
+        if (!lightboxModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowRight') openLightbox(currentLightboxIdx + 1);
+          if (e.key === 'ArrowLeft') openLightbox(currentLightboxIdx - 1);
+        }
+      });
+
+      renderGallery();
+
+      // 9. Contact Form Validation
+      document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const subject = document.getElementById('c-subject').value.trim();
+        const message = document.getElementById('c-message').value.trim();
+        const errEl = document.getElementById('contact-error');
+
+        if (!name || !email || !subject || !message) {
+          errEl.textContent = 'Please fill in all fields before sending.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errEl.textContent = 'Please enter a valid email address.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        e.target.reset();
+        showToast('Message validated! Connect Formspree/EmailJS to deliver.');
+      });
+    })();
+  </script>
+</body>
+</html>
