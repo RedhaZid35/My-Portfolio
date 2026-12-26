@@ -685,7 +685,8 @@
             "Lightweight desktop GUI designed for students learning classical control theory without heavy suites like MATLAB",
             "Open-source Python codebase hosted on GitHub"
           ],
-          tags: ["Python","Control Theory (SISO / PID)","Desktop GUI"]
+          tags: ["Python","Control Theory (SISO / PID)","Desktop GUI"],
+          github: 'https://github.com/RedhaZid35/Control_Systems_Analyzer'
         },
         {
           id: 'p3',
@@ -740,7 +741,18 @@
               <div class="flex flex-wrap gap-1.5">
                 ${p.tags.slice(0, 3).map(t => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-base text-gray-300 border border-white/10">${esc(t)}</span>`).join('')}
               </div>
-              <span class="text-xs font-mono text-cyanAccent inline-flex items-center gap-1">Details <i class="fa-solid fa-arrow-right"></i></span>
+              <div class="flex items-center gap-3">
+                ${p.github ? `
+                  <a href="${esc(p.github)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     onclick="event.stopPropagation()"
+                     class="text-xs font-mono text-gray-300 hover:text-cyanAccent transition-colors inline-flex items-center gap-1">
+                    <i class="fa-brands fa-github"></i> GitHub
+                  </a>
+                ` : ''}
+                <span class="text-xs font-mono text-cyanAccent inline-flex items-center gap-1">Details <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
             </div>
           </article>
         `).join('');
